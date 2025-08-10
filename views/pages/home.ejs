@@ -1,0 +1,121 @@
+<%- include('../partials/header') %>
+<div class="container-fluid px-0 vh-100 d-flex align-items-center justify-content-center">
+  <!-- Animated Background Gradient -->
+  <div class="position-fixed top-0 left-0 w-100 h-100 bg-gradient-animated"></div>
+  
+  <!-- Main Content -->
+  <div class="position-relative z-1">
+    <!-- Glass Morphic Card -->
+    <div class="glass-morphic-card rounded-4 p-5 shadow-xl">
+      <!-- App Icon -->
+      <div class="app-icon-container mx-auto mb-4">
+        <div class="icon-shine-effect">
+          <i class="bi bi-lightning-charge-fill text-white fs-1"></i>
+        </div>
+      </div>
+      
+      <!-- Headline -->
+      <h1 class="display-4 fw-bold text-center mb-3 text-white">Token<span class="text-primary">X</span></h1>
+      <p class="text-center text-white-70 mb-5 fs-5">Retrieve Your Escom Prepaid Tokens</p>
+      
+      <!-- Action Buttons -->
+      <div class="d-flex flex-column gap-3 mx-auto" style="max-width: 280px;">
+        <a href="/tokens" class="btn btn-primary btn-lg rounded-pill py-3 px-4 fw-semibold shadow-sm hover-grow">
+          <i class="bi bi-bolt-circle me-2"></i>
+          Token Portal
+        </a>
+        
+        <a href="#" class="btn btn-outline-light btn-lg rounded-pill py-3 px-4 fw-semibold hover-grow">
+          <i class="bi bi-speedometer2 me-2"></i>
+          Usage Dashboard
+        </a>
+      </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="text-center mt-4">
+      <p class="text-white-50 small">
+        <i class="bi bi-shield-check me-1"></i>
+        Secure • Reliable • Instant
+      </p>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Animated Gradient Background */
+  .bg-gradient-animated {
+    background: linear-gradient(135deg, #000428, #004e92);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+  }
+  
+  @keyframes gradientBG {
+    0% { background-position: 0% 50% }
+    50% { background-position: 100% 50% }
+    100% { background-position: 0% 50% }
+  }
+  
+  /* Glass Morphic Effect */
+  .glass-morphic-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+  
+  /* App Icon Container */
+  .app-icon-container {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  /* Icon Shine Effect */
+  .icon-shine-effect {
+    background: linear-gradient(135deg, rgba(0, 123, 255, 0.8), rgba(0, 212, 255, 0.8));
+    width: 100%;
+    height: 100%;
+    border-radius: 22%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 32px rgba(0, 123, 255, 0.3);
+    transition: transform 0.3s ease;
+  }
+  
+  .icon-shine-effect:hover {
+    transform: scale(1.05) rotate(5deg);
+  }
+  
+  /* Button Effects */
+  .hover-grow {
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+  
+  .hover-grow:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+  }
+  
+  /* Text Colors */
+  .text-primary {
+    color: #00d4ff !important;
+  }
+  
+  .text-white-70 {
+    color: rgba(255, 255, 255, 0.7);
+  }
+  
+  .text-white-50 {
+    color: rgba(255, 255, 255, 0.5);
+  }
+  
+  /* Shadow Enhancement */
+  .shadow-xl {
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2) !important;
+  }
+</style>
+<%- include('../partials/footer') %>

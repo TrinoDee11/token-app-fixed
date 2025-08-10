@@ -1,0 +1,320 @@
+<%- include('../partials/header') %>
+ <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <style>
+    :root {
+      --apple-blur: rgba(255, 255, 255, 0.8);
+      --apple-elevated: rgba(255, 255, 255, 0.9);
+      --apple-border: rgba(0, 0, 0, 0.1);
+      --apple-accent: #0071e3;
+      --apple-accent-hover: #0077ed;
+    }
+    
+    body {
+      background: linear-gradient(135deg, #000428 0%, #004e92 100%);
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+    
+    .card-ui {
+      background: var(--apple-blur);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 18px;
+      border: 1px solid var(--apple-border);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    
+    .card-ui:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+    }
+    
+    .form-control-apple {
+      background: var(--apple-elevated);
+      border: 1px solid var(--apple-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      transition: all 0.3s ease;
+    }
+    
+    .form-control-apple:focus {
+      border-color: var(--apple-accent);
+      box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.15);
+    }
+    
+    .btn-apple {
+      background: var(--apple-accent);
+      color: white;
+      border-radius: 12px;
+      padding: 12px 24px;
+      font-weight: 500;
+      letter-spacing: -0.2px;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-apple:hover {
+      background: var(--apple-accent-hover);
+      transform: translateY(-1px);
+    }
+    
+    .btn-apple-secondary {
+      background: transparent;
+      border: 1px solid var(--apple-border);
+      color: #1d1d1f;
+    }
+    
+    .btn-apple-secondary:hover {
+      background: rgba(0, 0, 0, 0.02);
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .animate-fade-in {
+      animation: fadeIn 0.6s ease forwards;
+    }
+    
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    
+    .input-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #86868b;
+      pointer-events: none;
+    }
+    
+    .input-with-icon {
+      padding-left: 44px !important;
+    }
+  </style>
+
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-8 col-lg-6">
+        <!-- Main Card -->
+        <div class="card-ui p-4 animate-fade-in">
+          <!-- Header -->
+          <div class="text-center mb-5 delay-1">
+            <div class="d-flex justify-content-center align-items-center mb-3">
+              <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #0071e3 0%, #5eb0ef 100%); border-radius: 12px;" class="d-flex align-items-center justify-content-center me-3">
+                <i class="bi bi-lightning-charge-fill text-white fs-5"></i>
+              </div>
+              <h1 class="h3 mb-0">Token Lookup</h1>
+            </div>
+            <p class="text-muted">Enter your meter details to retrieve prepaid tokens</p>
+          </div>
+          
+          <% if (error) { %>
+            <div class="alert alert-danger rounded-pill mb-4 delay-1" role="alert">
+              <i class="bi bi-exclamation-triangle-fill me-2"></i>
+              <%= error %>
+            </div>
+          <% } %>
+          
+          <!-- Form -->
+          <form action="/tokens" method="POST" id="tokenForm" class="needs-validation" novalidate>
+  <!-- Meter Number -->
+  <div class="mb-4 position-relative delay-2">
+    <label class="form-label small text-muted mb-2">METER NUMBER</label>
+    <i class="bi bi-upc-scan input-icon"></i>
+    <input type="text" 
+           class="form-control-apple form-control-lg input-with-icon w-100" 
+           name="meter_number" 
+           id="meter_number"
+           placeholder="Enter 11-digit number"
+           pattern="[0-9]{11}"
+           required>
+    <div class="invalid-feedback" style="opacity: 0; transform: translateY(-5px); transition: all 0.3s ease;">
+      Please enter a valid 11-digit meter number
+    </div>
+  </div>
+  
+  <!-- Date Range -->
+  <div class="row g-3 mb-4 delay-2">
+    <div class="col-md-6">
+      <label class="form-label small text-muted mb-2">START DATE</label>
+      <div class="position-relative">
+        <i class="bi bi-calendar3 input-icon"></i>
+        <input type="date" 
+               class="form-control-apple input-with-icon w-100" 
+               name="date_from" 
+               id="date_from"
+               required>
+        <div class="invalid-feedback" style="opacity: 0; transform: translateY(-5px); transition: all 0.3s ease;">
+          Please select a start date
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label small text-muted mb-2">END DATE</label>
+      <div class="position-relative">
+        <i class="bi bi-calendar3 input-icon"></i>
+        <input type="date" 
+               class="form-control-apple input-with-icon w-100" 
+               name="date_to" 
+               id="date_to"
+               required>
+        <div class="invalid-feedback" style="opacity: 0; transform: translateY(-5px); transition: all 0.3s ease;">
+          Please select an end date
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Actions -->
+  <div class="d-flex justify-content-between align-items-center mt-5 pt-3 delay-3">
+    <button type="reset" class="btn btn-apple-secondary" id="resetBtn">
+      Clear
+    </button>
+    <button type="submit" class="btn btn-apple" id="submitBtn">
+      <i class="bi bi-search me-2"></i>
+      Retrieve Tokens
+    </button>
+  </div>
+</form>
+
+<style>
+  /* Add to your existing styles */
+  .form-control-apple:invalid {
+    border-color: #004e92;
+    box-shadow: 0 0 0 1px #000428;
+  }
+  
+  .form-control-apple:invalid:focus {
+    box-shadow: 0 0 0 4px rgba(255, 69, 58, 0.15);
+  }
+  
+  .invalid-feedback {
+    color: #ff453a;
+    font-size: 13px;
+    margin-top: 6px;
+    display: block;
+  }
+  
+  .show-feedback {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+  }
+  
+  .shake {
+    animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+  }
+  
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-5px); }
+    40%, 80% { transform: translateX(5px); }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('tokenForm');
+    const resetBtn = document.getElementById('resetBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    
+    // Real-time validation on blur
+    document.querySelectorAll('#tokenForm input').forEach(input => {
+      input.addEventListener('blur', function() {
+        validateField(this);
+      });
+      
+      // Also validate when typing (for meter number)
+      if (input.id === 'meter_number') {
+        input.addEventListener('input', function() {
+          validateField(this);
+        });
+      }
+    });
+    
+    // Form submission
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      let isValid = true;
+      const inputs = form.querySelectorAll('input');
+      
+      // Validate all fields
+      inputs.forEach(input => {
+        if (!validateField(input)) {
+          isValid = false;
+        }
+      });
+      
+      if (!isValid) {
+        // Shake form to indicate errors
+        form.classList.add('shake');
+        setTimeout(() => {
+          form.classList.remove('shake');
+        }, 500);
+        
+        // Focus on first invalid field
+        const firstInvalid = form.querySelector(':invalid');
+        if (firstInvalid) {
+          firstInvalid.focus();
+        }
+      } else {
+        // Form is valid - proceed with submission
+        submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span> Retrieving...';
+        submitBtn.disabled = true;
+        
+        // Simulate submission (replace with actual form.submit())
+        setTimeout(() => {
+          form.submit();
+        }, 1000);
+      }
+    });
+    
+    // Reset form
+    resetBtn.addEventListener('click', function() {
+      form.reset();
+      form.classList.remove('was-validated');
+      
+      // Hide all error messages
+      document.querySelectorAll('.invalid-feedback').forEach(feedback => {
+        feedback.classList.remove('show-feedback');
+      });
+      
+      // Reset submit button
+      submitBtn.innerHTML = '<i class="bi bi-search me-2"></i> Retrieve Tokens';
+      submitBtn.disabled = false;
+    });
+    
+    // Field validation function
+    function validateField(input) {
+      const feedback = input.parentElement.querySelector('.invalid-feedback');
+      
+      if (input.checkValidity()) {
+        input.classList.remove('is-invalid');
+        feedback.classList.remove('show-feedback');
+        return true;
+      } else {
+        input.classList.add('is-invalid');
+        feedback.classList.add('show-feedback');
+        
+        // Special validation for date range
+        if (input.id === 'date_to' && document.getElementById('date_from').value) {
+          const fromDate = new Date(document.getElementById('date_from').value);
+          const toDate = new Date(input.value);
+          
+          if (toDate < fromDate) {
+            feedback.textContent = 'End date must be after start date';
+            return false;
+          }
+        }
+        
+        return false;
+      }
+    }
+  });
+</script>
+
+<%- include('../partials/footer') %>
